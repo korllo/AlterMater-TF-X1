@@ -196,10 +196,16 @@ def exercise(job):
 class BuyerLogin(unittest.TestCase):
     def test_build(self):
         self.assertEqual(PAGE, render())
-        self.assertEqual(PAGE.count('<meta name="app-release" content="us-fast-0419">'), 1)
+        self.assertEqual(PAGE.count('<meta name="app-release" content="us-fast-0421">'), 1)
         self.assertNotIn('/assets/', PAGE)
         self.assertIn('href="/legal/privacy.html"', PAGE)
         self.assertIn('href="/legal/terms.html"', PAGE)
+
+    def test_open_source_links(self):
+        href = 'href="https://github.com/korllo/AlterMater-TF-X1"'
+        for page in (PAGE, (PORTAL / "index.html").read_text(encoding="utf-8")):
+            self.assertIn(href, page)
+            self.assertEqual(page.count('href="https://github.com/'), 1)
 
     def test_browser(self):
         self.assertTrue(Path(BROWSER).is_file(), 'Set CHROME_BIN to a local Chromium executable')

@@ -325,7 +325,7 @@ class AccountTests(unittest.TestCase):
         _, buyer = self.account("customer","cache-buyer")
         code, headers, _ = get("/api/v1/portal/me?bootstrap=1", {"Cookie":self.auth.COOKIE+"="+buyer})
         self.assertEqual((code, headers["Cache-Control"]), (200,"no-store"))
-        release = "/portal/releases/oss-0420-2/"
+        release = "/portal/releases/20261230-0421/"
         content = b"public fixture"
         with tempfile.TemporaryDirectory() as root, patch.object(server, "WEB_DIR", root):
             for path in (release+"app.js", release+"local.css", release+"stage.html",

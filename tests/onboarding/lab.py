@@ -48,7 +48,7 @@ try:
         st, data = client.call(
             "/api/v1/device/sync?mac="
             + lab.MAC
-            + "&fw=tfx1-0.4.20&pairing=1&offline_pairing=2&cap=ack1&page_layout=1&reminders=1&rev="
+            + "&fw=tfx1-0.4.21&pairing=1&offline_pairing=2&cap=ack1&page_layout=1&reminders=1&rev="
             + str(msg.get("rev", -1))
             + "&page="
             + msg.get("page", "clock"),

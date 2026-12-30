@@ -23,7 +23,7 @@ Open [the local console](http://127.0.0.1:8080/). Demo mode uses sample data and
 
 ## Pair an enrolled display
 
-1. Supply USB-C power. To set up a different network, hold the touch area on the back for about three seconds.
+1. Supply USB-C power. To set up a different network, hold the touch area marked by a circle on the underside for about three seconds.
 2. On your phone, join the hotspot named on the display using its eight-digit password. Stay connected even if the phone reports no internet. Open [the setup page](http://192.168.4.1/) if it does not appear automatically.
 3. Choose your **2.4 GHz** network or enter its name. Enter your home Wi-Fi password and select **Test and Save**. Allow up to 25 seconds for the network check.
 4. Reconnect your phone to the internet. After restart, scan the QR code on the display. Register with the emailed verification code or sign in. Enter the **four letters on the display**. Older displays and transfers may use six characters.
@@ -33,7 +33,7 @@ For an existing account binding, changing Wi-Fi keeps the device on that account
 
 ## Build and host
 
-This is a source distribution based on **0.4.20** with revised onboarding, regenerated fonts and speech. It differs from the factory image. No factory credentials, user databases, OTA images or signing material are included.
+The firmware source targets **0.4.21**. This version includes a revised Wi-Fi setup flow, regenerated font and speech assets, and a console that distinguishes a delayed sync from an offline display. Factory credentials, user databases, OTA binaries and signing material are excluded.
 
 - **Hardware** — TF-X1, ESP32-S3, 8 MB flash, 8 MB OPI PSRAM. The sketch is in [firmware/tfx1](firmware/tfx1). See [config.h](firmware/tfx1/config.h) for pin assignments.
 - **Toolchain** — Arduino CLI 1.6.0, Espressif ESP32 2.0.12, ArduinoJson 6.17.2, TFT_eSPI 2.5.43. Place [User_Setup.h](firmware/User_Setup.h) in a dedicated copy of TFT_eSPI. The generated assets are included.

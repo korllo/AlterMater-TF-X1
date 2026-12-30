@@ -63,7 +63,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 WEB_DIR = os.path.join(BASE_DIR, "web")
 
 # Only this versioned, public release is immutable. A changed bundle needs a new URL.
-_PORTAL_ASSET = re.compile(r"portal/releases/oss-0420-2/[A-Za-z0-9_-][A-Za-z0-9_.-]*\.(?:js|css)")
+_PORTAL_ASSET = re.compile(r"portal/releases/(?:20261215-fast|oss-0420-2|20261230-0421)/[A-Za-z0-9_-][A-Za-z0-9_.-]*\.(?:js|css)")
 _PORTAL_CACHE = "public, max-age=31536000, immutable"
 
 LOCK = store.LOCK

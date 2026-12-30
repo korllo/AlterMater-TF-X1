@@ -15,7 +15,7 @@ try:
     path = (
         "/api/v1/device/sync?mac="
         + lab.MAC
-        + "&fw=tfx1-0.4.20&pairing=1&offline_pairing=2&cap=ack1&page_layout=1"
+        + "&fw=tfx1-0.4.21&pairing=1&offline_pairing=2&cap=ack1&page_layout=1"
     )
     status, first = display.call(path, device=True)
     assert status == 200

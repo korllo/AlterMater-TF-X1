@@ -63,7 +63,7 @@ process.stdout.write(JSON.stringify(sources.map(([tag, code]) => esbuild.transfo
 
 
 PORTAL = WEB / "portal"
-RELEASE = PORTAL / "releases/oss-0420-2"
+RELEASE = PORTAL / "releases/20261230-0421"
 PREFS = PORTAL / "releases/20261214-prefs"
 WORK = PORTAL / "releases/20261215-workspace"
 LATENCY = PORTAL / "releases/20261215-latency"
