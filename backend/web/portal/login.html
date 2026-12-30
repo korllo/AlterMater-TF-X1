@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="app-release" content="us-fast-0419">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign In · TF-X1</title>
+<style>:root{--bg: #f5f5f7;--panel: #ffffff;--ink: #1d1d1f;--ink-2: #6e6e73;--ink-3: #86868b;--line: rgba(0, 0, 0, .07);--line-2: rgba(0, 0, 0, .12);--fill: #f2f2f7;--fill-2: #e9e9ee;--blue: #0071e3;--blue-soft: rgba(0, 113, 227, .1);--green: #34c759;--green-soft: rgba(52, 199, 89, .12);--red: #ff3b30;--red-soft: rgba(255, 59, 48, .1);--orange: #ff9500;--orange-soft: rgba(255, 149, 0, .14);--purple: #af52de;--radius: 18px;--radius-sm: 11px;--shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 12px 30px -18px rgba(0, 0, 0, .16);--sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", "Segoe UI", Arial, sans-serif;--mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace}*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;padding:0}body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;-webkit-font-smoothing:antialiased}h1,h2,h3,h4,p{margin:0}button{font-family:inherit;cursor:pointer}input,select,textarea{font-family:inherit}a{color:inherit;text-decoration:none}.brand-mark{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:9px;background:#1d1d1f;color:#fff}.brand-mark svg{width:17px;height:17px}.btn{border:0;border-radius:999px;padding:8px 15px;font-size:12.5px;font-weight:500;white-space:nowrap;transition:transform .12s,background .15s,opacity .15s}.btn:active{transform:scale(.97)}.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:#0077ed}.btn-quiet{background:var(--fill);color:var(--ink)}.btn-quiet:hover{background:var(--fill-2)}.btn-ghost{background:transparent;color:var(--blue);padding:6px 8px}.btn-danger{background:transparent;color:var(--red);padding:6px 8px}.btn-sm{padding:5px 11px;font-size:11.5px}.btn[disabled]{opacity:.45;pointer-events:none}.field{display:flex;flex-direction:column;gap:6px}.field>label,.field-label{font-size:11.5px;color:var(--ink-3);padding-left:2px}input[type=text],input[type=email],input[type=password],input[type=number],input[type=time],input[type=search],select,textarea{width:100%;padding:9px 12px;border:1px solid var(--line-2);border-radius:10px;background:#fff;color:var(--ink);font-size:13px;outline:none;transition:border-color .15s,box-shadow .15s}input::placeholder,textarea::placeholder{color:#a1a1a6}input:focus,select:focus,textarea:focus{border-color:#0071e38c;box-shadow:0 0 0 4px var(--blue-soft)}textarea{resize:vertical;min-height:86px;line-height:1.55}.fine{font-size:11.5px;color:var(--ink-3);line-height:1.5}</style>
+<style>.auth-wrap{min-height:100svh;display:grid;place-items:center;padding:28px 16px;font-family:system-ui,Segoe UI,PingFang SC,Microsoft YaHei UI,sans-serif;line-height:1.55}.auth{width:100%;max-width:392px}.auth .logo{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:24px}.auth .logo .brand-mark{width:44px;height:44px;border-radius:14px}.auth .logo b{font-size:20px;line-height:1.25}.auth .logo span{font-size:14px;color:var(--ink-2);text-align:center}.auth-card{background:#fff;border-radius:20px;padding:24px;box-shadow:var(--shadow)}.auth-tabs{display:flex;padding:3px;background:var(--fill);border-radius:10px;margin-bottom:18px}.auth-tabs button{flex:1;min-height:44px;border:0;background:transparent;padding:8px 0;border-radius:8px;font-size:14px;color:var(--ink-2)}.auth-tabs button.on{background:#fff;color:var(--ink);font-weight:500;box-shadow:0 1px 3px #0000001f}.auth .field+.field{margin-top:14px}.auth .field-label{font-size:13px;color:var(--ink-2)}.auth .btn-primary{width:100%;padding:11px 0;margin-top:18px;font-size:14px}.auth .msg{font-size:13px;color:var(--red)}.auth .msg:not(:empty){margin-top:12px}.auth .msg[data-ok=true]{color:#1d7a3d}.auth .msg[data-ok=wait],.auth .mail-note{color:#344f6d}.auth .mail-note{margin-top:12px;font-size:13px}.auth .mail-note button{display:block;margin:8px auto 0}.auth .foot{margin-top:16px;text-align:center;font-size:13px;color:var(--ink-2)}.auth .foot a{color:var(--blue)}.auth .fine,.auth .reg{margin-top:10px}.auth .reg summary{min-height:44px;align-content:center;cursor:pointer;color:var(--ink-2)}.code-row{display:flex;gap:8px}.code-row input{flex:1;min-width:0}.code-row .btn{white-space:nowrap}.password-row{display:flex;gap:8px}.password-row input{flex:1;min-width:0}.auth input,.auth .btn{min-height:44px}@media(max-width:480px){.auth-wrap{align-items:start}.auth-card{padding:16px}.auth input{font-size:16px}}.auth-wrap{font-family:Avenir Next,Segoe UI Variable Text,Segoe UI,sans-serif;background:#f2f6fb;min-width:0;grid-template-columns:minmax(0,1fr)}.auth{max-width:426px;min-width:0}.auth .logo{margin-bottom:21px}.auth .logo .brand-mark{background:#154eb2;color:#fff;box-shadow:0 4px 8px #14499817}.auth .logo b{font-size:24px;letter-spacing:-.032em;color:#162942}.auth-card{border:1px solid #dce4ef;box-shadow:0 10px 32px -22px #23395260;border-radius:18px}.auth .btn-primary{background:#115bc7;border-radius:10px;font-weight:600}.auth .field-label{font-size:14px;font-weight:600;color:#314661}.auth .field input{background:#fbfcfe;border-radius:10px;border:1px solid #c9d5e3;min-width:0}.auth .code-row,.auth .password-row{flex-wrap:wrap}.auth .password-row input,.auth .code-row input{flex:1 1 125px}.auth .btn-quiet{background:#eaf1fb;color:#144382}@media(max-width:360px){.auth .password-row input,.auth .code-row input{flex-basis:100%}.auth .btn-quiet{width:100%}}</style>
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="auth">
+    <div class="logo">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <rect x="4" y="2.5" width="16" height="19" rx="5"></rect><path d="M9 7.5h6M9 11h6"></path>
+        </svg>
+      </span>
+      <b>AlterMater · My Devices</b>
+      <span id="authIntro">Sign in to manage your display.</span>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-tabs" id="tabs">
+        <button type="button" data-t="login" class="on" aria-pressed="true">Sign In</button>
+        <button type="button" data-t="register" aria-pressed="false">Create Account</button>
+      </div>
+
+      <form id="form" method="post" autocomplete="on">
+        <label class="field"><span class="field-label">Email</span>
+          <input type="email" id="email" name="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="you@example.com" required></label>
+
+        <div class="field code" hidden><label class="field-label" for="code">Email verification code</label>
+          <div class="code-row">
+            <input type="text" id="code" name="code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6 digits">
+            <button class="btn btn-quiet btn-sm" id="sendCode" type="button">Send code</button>
+          </div>
+          <p class="fine">The code expires in 10 minutes. Check your spam folder if it doesn't arrive.</p>
+        </div>
+
+        <div class="field"><label class="field-label" for="password">Password</label>
+          <div class="password-row">
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
+            <button class="btn btn-quiet btn-sm" id="showPassword" type="button" aria-pressed="false">Show password</button>
+          </div>
+        </div>
+
+        <details class="reg" hidden>
+          <summary>Add your name or company (optional)</summary>
+          <label class="field"><span class="field-label">Name</span>
+            <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name"></label>
+          <label class="field"><span class="field-label">Company</span>
+            <input type="text" id="company" name="company" autocomplete="organization" placeholder="Company or studio name"></label>
+        </details>
+        <button class="btn btn-primary" id="submit" type="submit">Sign In</button>
+      </form>
+
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+      <div class="mail-note" id="mailNote" hidden>
+        <span id="mailInfo" role="status" aria-live="polite"></span>
+        <button type="button" class="btn btn-quiet" id="retryCheck" hidden>Try again</button>
+      </div>
+      <div class="foot" id="footLogin" hidden>
+        Forgot your password? <a href="#" id="toReset" hidden>Reset it with an email code</a><span id="resetContact">Contact the seller to recover your account.</span>
+      </div>
+      <div class="foot" id="footReset" hidden>
+        <a href="#" id="toLogin">Back to sign in</a>
+      </div>
+    </div>
+
+    <p class="fine" style="text-align:center">
+      By creating an account, you agree to the <a href="/legal/terms.html">Terms of Service</a> and the <a href="/legal/privacy.html">Privacy Policy</a>.
+    </p>
+  </div>
+</div>
+
+<script>(function(c){const a=(o,e)=>(e||document).querySelector(o),i=(o,e)=>Array.prototype.slice.call((e||document).querySelectorAll(o));async function y(o,e){const t=Object.assign({headers:{}},e||{});t.body&&typeof t.body!="string"&&(t.headers["Content-Type"]="application/json",t.body=JSON.stringify(t.body));const r=await fetch(o,t),d=await r.text();let n={};try{n=JSON.parse(d)}catch{}if(!r.ok||n.ok===!1){const s=new Error(n.error||"HTTP "+r.status);throw s.status=r.status,s}return n}c.UI={$:a,$$:i,api:y}})(window);</script>
+<script>(function(){const{$:e,$$:m,api:x}=window.UI,P=new URLSearchParams(location.search),T=P.get("mac"),I=(T?"/?mac="+encodeURIComponent(T):"/")+location.hash;let o=P.get("mode")==="register"?"register":"login",u=null,f=!1,v=!1,C=0,i=!1,g=!1,a=!1;const b=new Map,h=()=>JSON.stringify([o,e("#email").value.trim().toLowerCase()]);function r(t,n=!1){e("#msg").dataset.ok=String(n),e("#msg").textContent=t}const D={login:"Sign-in wasn’t confirmed. Try signing in again.",register:"Account creation wasn’t confirmed. Try signing in before registering again.",reset:"The reset wasn’t confirmed. Try signing in with your new password first.","send-code":"Delivery wasn’t confirmed. Check your inbox and spam folder before requesting another code."};async function S(t,n,d){const s=new AbortController,w=t==="me"?8e3:t==="send-code"?25e3:15e3,c=setTimeout(d,1800);let R;try{const y=new Promise((O,q)=>{R=setTimeout(()=>{s.abort(),q(new Error("Timeout"))},w)}),M=n?{method:"POST",body:n}:{},L=await Promise.race([x("/api/v1/auth/"+t,{...M,signal:s.signal}),y]);if(n?L.ok!==!0:typeof L.authed!="boolean")throw new Error("Invalid response");return L}catch(y){throw y.status||!n?y:new Error((s.signal.aborted?"The request timed out. ":"")+D[t])}finally{clearTimeout(R),clearTimeout(c)}}function A(){i=!0,l(),location.href=I}async function k(){if(f||a||i)return;const t=C;f=!0,u=null,v=!1,l();try{const n=await S("me",null,()=>{v=!0,l()});if(n.authed&&t===C&&!a&&!i)return A();u=n}catch{u=null}finally{f=!1,l()}}function E(){const t=Math.ceil(((b.get(h())||0)-Date.now())/1e3);e("#sendCode").disabled=i||a||g||t>0||!u?.mail,e("#sendCode").textContent=t>0?t+" s":g?"Sending…":b.has(h())?"Resend code":"Send code"}function l(){const t=o==="register",n=o==="reset",d=!!u?.mail;m(".reg").forEach(c=>{c.hidden=!t}),e(".code").hidden=!(d&&(t||n)),e("#code").required=!e(".code").hidden,m("#tabs button").forEach(c=>{c.classList.toggle("on",c.dataset.t===o),c.setAttribute("aria-pressed",String(c.dataset.t===o))}),e("#tabs").hidden=n,e("#footLogin").hidden=o!=="login"||!u,e("#footReset").hidden=!n,e("#toReset").hidden=!d,e("#resetContact").hidden=d,e("#password").autocomplete=t||n?"new-password":"current-password",e("#password").minLength=t||n?8:0,e("#password").placeholder=t||n?"At least 8 characters":"",e("#authIntro").textContent=t?"Create an account to pair your display.":n?"Verify your email to set a new password.":location.hash==="#pair"?"New to AlterMater? Choose Create Account, then enter the code from your display.":"Sign in to manage your display.",e("#submit").textContent=i?"Opening your account…":a?t?"Creating account…":n?"Resetting password…":"Signing in…":t?"Create Account":n?"Reset Password":"Sign In";const s=(t||n)&&!d&&!u?.demo;e("#submit").disabled=i||a||s||g&&(t||n),e("#form").setAttribute("aria-busy",String(a||i||g)),m("#form input").forEach(c=>{c.readOnly=a||i});const w=s||!u&&(!f||v);e("#mailNote").hidden=a||i||!w,e("#mailInfo").textContent=f?t||n?"Checking email verification…":"Checking your account. You can sign in now.":t||n?"Email verification is temporarily unavailable.":"Can’t check password recovery right now. You can still sign in.",e("#retryCheck").hidden=f,E()}function p(t){i||a||o===t||(o=t,e("#code").value="",e("#password").value="",e("#password").type="password",e("#showPassword").textContent="Show password",r(""),e("#showPassword").setAttribute("aria-pressed","false"),l())}m("#tabs button").forEach(t=>t.addEventListener("click",()=>{p(t.dataset.t)})),e("#toReset").addEventListener("click",t=>{t.preventDefault(),p("reset")}),e("#toLogin").addEventListener("click",t=>{t.preventDefault(),p("login")}),e("#showPassword").addEventListener("click",()=>{const t=e("#password").type==="password";e("#password").type=t?"text":"password",e("#showPassword").textContent=t?"Hide password":"Show password",e("#showPassword").setAttribute("aria-pressed",String(t))}),e("#email").addEventListener("input",()=>{e("#code").value="",r(""),E()}),setInterval(E,1e3),e("#sendCode").addEventListener("click",async()=>{const t=e("#email");if(!t.reportValidity()||g||e("#sendCode").disabled||o==="login")return;const n=t.value.trim(),d=o==="register"?"register":"reset",s=h();g=!0,r(""),l();try{const w=()=>s===h()&&!a&&!i;await S("send-code",{email:n,purpose:d,locale:"en-US"},()=>{w()&&r("Still sending your code. Keep this page open.","wait")}),b.set(s,Date.now()+6e4),s===h()&&r("Check your inbox for the verification code.",!0)}catch(w){s===h()&&r(w.message||"Something went wrong. Please try again.")}finally{g=!1,l()}}),e("#form").addEventListener("submit",async t=>{if(t.preventDefault(),!e("#submit").disabled){C++,a=!0,l(),r("");try{const n=e("#email").value.trim(),d=e("#password").value,s={email:n,password:d};o!=="login"&&(s.code=e("#code").value.trim()),o==="register"&&(s.name=e("#name").value.trim(),s.company=e("#company").value.trim()),await S(o,s,()=>r("This is taking longer than usual. Keep this page open.","wait")),o==="reset"?(a=!1,p("login"),r("Your password was reset. Sign in with your new password.",!0)):(r(""),A())}catch(n){r(n.message||"Something went wrong. Please try again.")}finally{a=!1,l()}}}),e("#retryCheck").addEventListener("click",k),window.addEventListener("pageshow",t=>{t.persisted&&(i=!1,k())}),k()})();</script>
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer Console · TF-X1</title>
+<link rel="stylesheet" href="style.css?v=20261209.1">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ================= Sidebar ================= -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <rect x="4" y="2.5" width="16" height="19" rx="5"></rect>
+          <path d="M9 7.5h6M9 11h6"></path>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <b>Developer Console</b>
+        <i>TF-X1</i>
+      </span>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-item" data-view="overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <rect x="3" y="3" width="7.5" height="7.5" rx="2"></rect>
+          <rect x="13.5" y="3" width="7.5" height="7.5" rx="2"></rect>
+          <rect x="3" y="13.5" width="7.5" height="7.5" rx="2"></rect>
+          <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"></rect>
+        </svg>
+        <span>Overview</span>
+      </button>
+      <button class="nav-item" data-view="display">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <rect x="2.5" y="4" width="19" height="13" rx="2.5"></rect>
+          <path d="M8 20.5h8M12 17v3.5"></path>
+        </svg>
+        <span>Display</span>
+      </button>
+      <button class="nav-item" data-view="content">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path d="M9 6.5h11M9 12h11M9 17.5h11"></path>
+          <path d="M4.2 6.2l1.4 1.4L8 5.2M4.2 11.7l1.4 1.4L8 10.7M4.2 17.2l1.4 1.4L8 16.2"></path>
+        </svg>
+        <span>Content</span>
+      </button>
+      <button class="nav-item" data-view="market">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 16.5l5.5-5.5 4 4L21 6.5"></path>
+          <path d="M15.5 6.5H21v5.5"></path>
+        </svg>
+        <span>Markets</span>
+      </button>
+      <button class="nav-item" data-view="device">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <rect x="6.5" y="6.5" width="11" height="11" rx="2.5"></rect>
+          <path d="M10 3v3.5M14 3v3.5M10 17.5V21M14 17.5V21M3 10h3.5M3 14h3.5M17.5 10H21M17.5 14H21"></path>
+        </svg>
+        <span>Device</span>
+      </button>
+    </nav>
+
+    <div class="side-foot">
+      <label for="targetDevice">Device</label><select id="targetDevice"></select>
+      <a class="side-home" href="/">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"></path></svg>
+        Back to portal
+      </a>
+      <div class="side-status" id="sideStatus">
+        <span class="dot"></span>
+        <span class="txt">—</span>
+      </div>
+      <div class="side-langs" id="sideLangs" role="group" aria-label="Device language">
+        <button data-locale="zh-CN" aria-pressed="false">Chinese</button>
+        <button data-locale="en-US" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= Main area ================= -->
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-text">
+        <h1 id="viewTitle">Overview</h1>
+        <p id="viewSub">One screen, one console. Changes apply instantly.</p>
+      </div>
+      <div class="topbar-side">
+        <span class="pill" id="revPill">rev —</span>
+        <span class="pill pill-live" id="statusPill"><span class="dot"></span><span class="txt">—</span></span>
+      </div>
+    </header>
+
+    <div class="layout">
+
+      <section class="content">
+
+        <!-- ---------- Overview ---------- -->
+        <div class="view is-active" data-view="overview">
+          <div class="stats" id="stats"></div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Agent status</h2>
+              <p>Updates the device screen and triggers sound and flash alerts.</p>
+            </div>
+            <div class="seg seg-wrap" id="agentSeg"></div>
+            <div class="field-grid">
+              <label class="field">
+                <span class="field-label">Title</span>
+                <input type="text" id="agentTitle" placeholder="What is running, e.g. Landing page">
+              </label>
+              <label class="field">
+                <span class="field-label">Detail</span>
+                <input type="text" id="agentDetail" placeholder="One more line (optional)">
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Quick page switch</h2>
+              <p>Select a page to switch the device display.</p>
+            </div>
+            <div class="chips" id="quickPages"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Today</h2>
+              <p>To-dos, timer and the next alarm at a glance.</p>
+            </div>
+            <div class="kv" id="todayRows"></div>
+          </div>
+        </div>
+
+        <!-- ---------- Display ---------- -->
+        <div class="view" data-view="display">
+          <div class="card">
+            <div class="card-head">
+              <h2>Pages</h2>
+              <p>The dots at the bottom of the screen indicate the available pages.</p>
+            </div>
+            <div class="chips chips-lg" id="pageGrid"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Clock faces</h2>
+              <p>Select a face to apply it to the device.</p>
+            </div>
+            <div class="faces" id="faceGrid"></div>
+          </div>
+
+          <div class="card">
+            <div class="row">
+              <div class="row-main">
+                <div class="row-title">Brightness</div>
+              </div>
+              <div class="row-side slider-wrap">
+                <input type="range" id="bright" min="5" max="100" step="1" class="slider">
+                <span class="mono" id="brightVal">—</span>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-main">
+                <div class="row-title">Night dimming</div>
+                <div class="row-sub">Drop to 15% after 22:00</div>
+              </div>
+              <button class="switch" id="nightMode" role="switch" aria-checked="false"><span></span></button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="row">
+              <div class="row-main">
+                <div class="row-title">Market colors</div>
+                <div class="row-sub">US markets typically use green for gains and red for losses.</div>
+              </div>
+              <div class="seg" id="schemeSeg"></div>
+            </div>
+            <div class="row">
+              <div class="row-main">
+                <div class="row-title">Device language</div>
+              </div>
+              <div class="seg" id="langSeg" role="group" aria-label="Device language"></div>
+            </div>
+            <div class="row">
+              <div class="row-main">
+                <div class="row-title">Time format</div>
+              </div>
+              <div class="seg" id="timeSeg"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Location &amp; time zone</h2>
+              <p>Alarms, calendar and quotes follow this zone.</p>
+            </div>
+            <div class="tz-line">
+              <span class="tz-now" id="tzLabel">—</span>
+              <button class="btn btn-quiet" id="geoDetect">Detect by IP</button>
+            </div>
+            <div class="inline-form">
+              <input type="text" id="cityInput" placeholder="City, e.g. New York">
+              <button class="btn btn-primary" id="cityApply">Apply</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---------- Content ---------- -->
+        <div class="view" data-view="content">
+          <div class="card">
+            <div class="card-head">
+              <h2>To-dos</h2>
+            </div>
+            <div class="list" id="todoList"></div>
+            <div class="inline-form">
+              <input type="text" id="todoInput" placeholder="Add a task, press Enter">
+              <button class="btn btn-primary" id="todoAdd">Add</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Timer</h2>
+              <p>The screen flashes when a focus timer ends.</p>
+            </div>
+            <div class="timer-display">
+              <span class="timer-value mono" id="timerValue">00:00</span>
+              <span class="timer-state" id="timerState"></span>
+            </div>
+            <div class="chips" id="timerPresets"></div>
+            <div class="inline-form">
+              <input type="number" id="timerCustom" min="1" max="180" placeholder="Custom minutes">
+              <button class="btn btn-primary" id="timerStart">Start</button>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-quiet" id="timerPause">Pause</button>
+              <button class="btn btn-quiet" id="timerResume">Resume</button>
+              <button class="btn btn-quiet" id="timerReset">Reset</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head card-head-row">
+              <div>
+                <h2>Alarms</h2>
+              </div>
+              <button class="btn btn-quiet" id="alarmAdd">Add alarm</button>
+            </div>
+            <div class="list" id="alarmList"></div>
+          </div>
+        </div>
+
+        <!-- ---------- Markets ---------- -->
+        <div class="view" data-view="market">
+          <div class="card">
+            <div class="card-head card-head-row">
+              <div>
+                <h2>Watchlist</h2>
+                <p>US stocks, ETFs, indices, and crypto via the local proxy.</p>
+              </div>
+              <div class="seg" id="rangeSeg"></div>
+            </div>
+            <div class="list list-market" id="mkList"></div>
+            <div class="inline-form">
+              <input type="text" id="mkSearch" placeholder="Search ticker or name, e.g. NVDA">
+              <button class="btn btn-quiet" id="mkAdd">Add</button>
+            </div>
+            <div class="search-results" id="mkResults"></div>
+            <p class="fine">The screen shows up to 3 symbols</p>
+          </div>
+        </div>
+
+        <!-- ---------- Device ---------- -->
+        <div class="view" data-view="device">
+          <div class="card">
+            <div class="card-head">
+              <h2>Identity &amp; connectivity</h2>
+            </div>
+            <div class="kv" id="devRows"></div>
+          </div>
+
+          <div class="card">
+            <div class="row">
+              <div class="row-main">
+                <div class="row-title">Screen test</div>
+                <div class="row-sub">Check that all four corner markers touch the screen edges.</div>
+              </div>
+              <button class="btn btn-quiet" id="selftest">Screen test</button>
+            </div>
+            <div class="row">
+              <div class="row-main">
+                <div class="row-title">Restart device</div>
+                <div class="row-sub">Keeps settings and saved content</div>
+              </div>
+              <button class="btn btn-quiet" id="reboot">Restart device</button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ---------- Device preview ---------- -->
+      <aside class="rail">
+        <div class="preview-card">
+          <div class="device">
+            <canvas id="deviceCanvas" width="240" height="240"></canvas>
+          </div>
+          <div class="preview-meta">
+            <div class="preview-line">
+              <span class="preview-page" id="railPage">—</span>
+              <span class="preview-face" id="railFace"></span>
+            </div>
+            <div class="preview-line preview-line-sub">
+              <span class="dot" id="railDot"></span>
+              <span id="railOnline">—</span>
+              <span class="sep">·</span>
+              <span class="mono" id="railFw">—</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<!-- ---------- Dialog ---------- -->
+<div class="sheet-scrim" id="sheetScrim" hidden></div>
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-head">
+    <h3 id="sheetTitle"></h3>
+    <button class="sheet-x" id="sheetClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+  <div class="sheet-foot" id="sheetFoot"></div>
+</div>
+
+<script src="/assets/common.js?v=20261209.1"></script>
+<script src="ui-i18n.js?v=20261209.1"></script>
+<script src="/assets/preview.js?v=20261209-markets-1"></script>
+<script src="app.js?v=20261209-markets-1"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Devices · TF-X1</title>
+<script>
+// Start one account read while the browser downloads the shared controls.
+(() => {
+  let selected = new URLSearchParams(location.search).get("account");
+  try { selected ||= localStorage.getItem("portal.account"); } catch (_) {}
+  const account = parseInt(selected, 10) || 2;
+  const path = "/api/v1/portal/me?account=" + account + "&bootstrap=1";
+  const read = async () => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try {
+      const response = await fetch(path, { signal: controller.signal, cache: "no-store" });
+      if (response.status === 401) return { signedOut: true };
+      if (!response.ok) throw new Error("Please try again.");
+      const data = await response.json();
+      if (data.ok === false || !Array.isArray(data.devices)) throw new Error("Account unavailable.");
+      return { data };
+    } catch (_) {
+      return { error: controller.signal.aborted ? "The connection timed out." : "Couldn’t load your account." };
+    } finally { clearTimeout(timer); }
+  };
+  let first = /^https?:$/.test(location.protocol) ? read() : null;
+  window.portalStart = { account, take() {
+    const request = first || read();
+    first = null;
+    return request;
+  }};
+})();
+</script>
+<script id="portalScript" defer src="/portal/releases/oss-0420-2/portal.js"></script>
+<script>
+if (!/^#pair(?:\?|$)/.test(location.hash) && /^https?:$/.test(location.protocol)) {
+  const link = document.createElement("link");
+  link.rel = "preload";
+  link.as = "script";
+  link.href = new URL("features.js", document.getElementById("portalScript").src);
+  document.head.append(link);
+}
+</script>
+<link rel="stylesheet" href="/portal/releases/oss-0420-2/core.css">
+</head>
+<body>
+
+<a class="portal-skip" href="#mainContent">Skip to content</a>
+<div class="shell portal-shell">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <rect x="4" y="2.5" width="16" height="19" rx="5"></rect>
+          <path d="M9 7.5h6M9 11h6"></path>
+        </svg>
+      </span>
+      <span class="brand-text"><b>AlterMater</b><i>TF-X1 · My Devices</i></span>
+    </div>
+
+    <button id="findSettings" type="button" aria-label="Find a setting" aria-haspopup="dialog">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg>
+      <span>Find a setting</span><kbd>Ctrl K</kbd>
+    </button>
+    <button class="mobile-menu btn btn-quiet" id="mobileMenu" type="button" aria-expanded="false"
+      aria-controls="nav portalAccount">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      Menu
+    </button>
+    <nav class="nav" id="nav" aria-label="Customer portal">
+      <div class="nav-group">
+        <div class="nav-label">My Devices</div>
+        <button class="nav-item" data-view="device">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="4"></rect><path d="M9 7.5h6M9 11h6"></path></svg>
+          <span>Device Overview</span>
+        </button>
+        <button class="nav-item" data-view="prefs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>
+          <span>Basic Settings</span>
+        </button>
+        <button class="nav-item" data-view="display">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7v5l3 2"></path></svg>
+          <span>Display &amp; Clock Faces</span>
+        </button>
+        <button class="nav-item" data-view="agent-lights" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"></path></svg>
+          <span>Agent Status Lights</span>
+        </button>
+        <button class="nav-item" data-view="content">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 6.5h11M9 12h11M9 17.5h11"></path><path d="M4.2 6.2l1.4 1.4L8 5.2M4.2 11.7l1.4 1.4L8 10.7M4.2 17.2l1.4 1.4L8 16.2"></path></svg>
+          <span>Content</span>
+        </button>
+        <button class="nav-item" data-view="markets" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16M7 15l4-4 3 2 5-7"></path></svg>
+          <span>Markets</span>
+        </button>
+        <button class="nav-item" data-view="chime">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 6-2 7-2 7h16s-2-1-2-7"></path><path d="M10.3 20a2 2 0 003.4 0"></path></svg>
+          <span>Chimes &amp; Alerts</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Account</div>
+        <button class="nav-item" data-view="profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"></circle><path d="M4.8 20c0-4 3.2-6.2 7.2-6.2s7.2 2.2 7.2 6.2"></path></svg>
+          <span>Profile</span>
+        </button>
+        <button class="nav-item" data-view="security">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3z"></path><path d="M9.5 12.2l1.8 1.8 3.4-3.6"></path></svg>
+          <span>Security &amp; Sign-in</span>
+        </button>
+        <button class="nav-item" data-view="plan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="3"></rect><path d="M3 10h18M7 15h4"></path></svg>
+          <span>Plan &amp; Usage</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Support</div>
+        <button class="nav-item" data-view="feedback">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H7l-4 3v-6.5A8 8 0 0113 4h.5a7.5 7.5 0 017.5 7.5V12z"></path></svg>
+          <span>Feedback &amp; Tickets</span>
+        </button>
+        <button class="nav-item" data-view="help">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M9.6 9.2a2.5 2.5 0 114.1 2c-.9.7-1.7 1.2-1.7 2.3"></path><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"></circle></svg>
+          <span>Help Center</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="side-foot" id="portalAccount">
+      <div class="side-who" id="whoami" hidden></div>
+      <div class="side-status"><span class="dot" id="devDot"></span><span id="devText">Loading…</span></div>
+      <a class="side-link" href="#" id="logout" hidden>Sign out</a>
+      <a class="side-link" href="/legal/privacy.html">Privacy Policy</a>
+      <a class="side-link" href="/legal/terms.html">Terms of Service</a>
+    </div>
+  </aside>
+
+  <main class="main" id="mainContent" tabindex="-1">
+    <div class="wrap">
+      <div class="desk-context"><span id="contextPath">My Devices</span><span id="contextDevice"></span></div>
+      <header class="topbar">
+        <div>
+          <h1 id="title">Device Overview</h1>
+          <p id="subtitle"></p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-quiet setup-launch" type="button" id="startSetup" hidden>Setup guide</button>
+          <select id="targetDevice" class="select-inline" aria-label="Select a device" hidden></select>
+          <select id="who" class="select-inline" aria-label="Demo account" hidden></select>
+        </div>
+      </header>
+
+      <div id="testSession" class="example-banner" hidden></div>
+      <section id="view" aria-labelledby="title">
+        <div class="card" id="openingPortal" role="status">
+          <p>Opening your account…</p>
+          <button id="reloadPortal" class="btn btn-quiet" type="button" hidden>Reload page</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<dialog class="pair-dialog" id="pairPrompt" aria-labelledby="pairPromptTitle">
+  <form method="dialog">
+    <h2 id="pairPromptTitle">Pair your display first</h2>
+    <p>Connect a TF-X1 to Wi-Fi and enter its on-screen pairing code to use these controls.</p>
+    <div class="actions-row">
+      <button class="btn btn-quiet" type="submit">Keep browsing</button>
+      <a class="btn btn-primary" href="#pair" id="promptPair">Pair your display</a>
+    </div>
+  </form>
+</dialog>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script>
+setTimeout(() => {
+  const reload = document.getElementById("reloadPortal");
+  if (!reload) return;
+  reload.previousElementSibling.textContent = "Taking longer than usual. Check your connection or reload this page.";
+  reload.hidden = false;
+  reload.onclick = () => location.reload();
+}, 8000);
+</script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="app-release" content="us-fast-0419">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign In · TF-X1</title>
+<link rel="stylesheet" href="/assets/ui.css?v=20261209.1">
+<style>
+  .auth-wrap { min-height: 100svh; display: grid; place-items: center; padding: 28px 16px; font-family: system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif; line-height: 1.55; }
+  .auth { width: 100%; max-width: 392px; }
+  .auth .logo { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 24px; }
+  .auth .logo .brand-mark { width: 44px; height: 44px; border-radius: 14px; }
+  .auth .logo b { font-size: 20px; line-height: 1.25; }
+  .auth .logo span { font-size: 14px; color: var(--ink-2); text-align: center; }
+  .auth-card { background: #fff; border-radius: 20px; padding: 24px; box-shadow: var(--shadow); }
+  .auth-tabs { display: flex; padding: 3px; background: var(--fill); border-radius: 10px; margin-bottom: 18px; }
+  .auth-tabs button { flex: 1; min-height: 44px; border: 0; background: transparent; padding: 8px 0; border-radius: 8px; font-size: 14px; color: var(--ink-2); }
+  .auth-tabs button.on { background: #fff; color: var(--ink); font-weight: 500; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .auth .field + .field { margin-top: 14px; }
+  .auth .field-label { font-size: 13px; color: var(--ink-2); }
+  .auth .btn-primary { width: 100%; padding: 11px 0; margin-top: 18px; font-size: 14px; }
+  .auth .msg { font-size: 13px; color: var(--red); }
+  .auth .msg:not(:empty) { margin-top: 12px; }
+  .auth .msg[data-ok="true"] { color: #1d7a3d; }
+  .auth .msg[data-ok="wait"], .auth .mail-note { color: #344f6d; }
+  .auth .mail-note { margin-top: 12px; font-size: 13px; }
+  .auth .mail-note button { display: block; margin: 8px auto 0; }
+  .auth .foot { margin-top: 16px; text-align: center; font-size: 13px; color: var(--ink-2); }
+  .auth .foot a { color: var(--blue); }
+  .auth .fine { margin-top: 10px; }
+  .auth .reg { margin-top: 10px; }
+  .auth .reg summary { min-height: 44px; align-content: center; cursor: pointer; color: var(--ink-2); }
+  .code-row { display: flex; gap: 8px; }
+  .code-row input { flex: 1; min-width: 0; }
+  .code-row .btn { white-space: nowrap; }
+  .password-row { display: flex; gap: 8px; }
+  .password-row input { flex: 1; min-width: 0; }
+  .auth input, .auth .btn { min-height: 44px; }
+  @media (max-width: 480px) {
+    .auth-wrap { align-items: start; }
+    .auth-card { padding: 16px; }
+    .auth input { font-size: 16px; }
+  }
+  .auth-wrap {font-family:"Avenir Next","Segoe UI Variable Text","Segoe UI",sans-serif;background:#f2f6fb;min-width:0;grid-template-columns:minmax(0,1fr);}
+  .auth{max-width:426px;min-width:0;}
+  .auth .logo {margin-bottom:21px;}
+  .auth .logo .brand-mark{background:#154eb2;color:white;box-shadow:0 4px 8px #14499817;}
+  .auth .logo b {font-size:24px;letter-spacing:-.032em;color:#162942;}
+  .auth-card{border:1px solid #dce4ef;box-shadow:0 10px 32px -22px #23395260;border-radius:18px;}
+  .auth .btn-primary{background:#115bc7;border-radius:10px;font-weight:600;}
+  .auth .field-label {font-size:14px;font-weight:600;color:#314661;}
+  .auth .field input {background:#fbfcfe;border-radius:10px;border:1px solid #c9d5e3;min-width:0;}
+  .auth .code-row,.auth .password-row{flex-wrap:wrap;}
+  .auth .password-row input,.auth .code-row input{flex:1 1 125px;}
+  .auth .btn-quiet {background:#eaf1fb;color:#144382;}
+  @media(max-width:360px){.auth .password-row input,.auth .code-row input{flex-basis:100%;}.auth .btn-quiet{width:100%;}}
+</style>
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="auth">
+    <div class="logo">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <rect x="4" y="2.5" width="16" height="19" rx="5"></rect><path d="M9 7.5h6M9 11h6"></path>
+        </svg>
+      </span>
+      <b>AlterMater · My Devices</b>
+      <span id="authIntro">Sign in to manage your display.</span>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-tabs" id="tabs">
+        <button type="button" data-t="login" class="on" aria-pressed="true">Sign In</button>
+        <button type="button" data-t="register" aria-pressed="false">Create Account</button>
+      </div>
+
+      <form id="form" method="post" autocomplete="on">
+        <label class="field"><span class="field-label">Email</span>
+          <input type="email" id="email" name="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="you@example.com" required></label>
+
+        <div class="field code" hidden><label class="field-label" for="code">Email verification code</label>
+          <div class="code-row">
+            <input type="text" id="code" name="code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6 digits">
+            <button class="btn btn-quiet btn-sm" id="sendCode" type="button">Send code</button>
+          </div>
+          <p class="fine">The code expires in 10 minutes. Check your spam folder if it doesn't arrive.</p>
+        </div>
+
+        <div class="field"><label class="field-label" for="password">Password</label>
+          <div class="password-row">
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
+            <button class="btn btn-quiet btn-sm" id="showPassword" type="button" aria-pressed="false">Show password</button>
+          </div>
+        </div>
+
+        <details class="reg" hidden>
+          <summary>Add your name or company (optional)</summary>
+          <label class="field"><span class="field-label">Name</span>
+            <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name"></label>
+          <label class="field"><span class="field-label">Company</span>
+            <input type="text" id="company" name="company" autocomplete="organization" placeholder="Company or studio name"></label>
+        </details>
+        <button class="btn btn-primary" id="submit" type="submit">Sign In</button>
+      </form>
+
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+      <div class="mail-note" id="mailNote" hidden>
+        <span id="mailInfo" role="status" aria-live="polite"></span>
+        <button type="button" class="btn btn-quiet" id="retryCheck" hidden>Try again</button>
+      </div>
+      <div class="foot" id="footLogin" hidden>
+        Forgot your password? <a href="#" id="toReset" hidden>Reset it with an email code</a><span id="resetContact">Contact the seller to recover your account.</span>
+      </div>
+      <div class="foot" id="footReset" hidden>
+        <a href="#" id="toLogin">Back to sign in</a>
+      </div>
+    </div>
+
+    <p class="fine" style="text-align:center">
+      By creating an account, you agree to the <a href="/legal/terms.html">Terms of Service</a> and the <a href="/legal/privacy.html">Privacy Policy</a>.
+    </p>
+  </div>
+</div>
+
+<script src="/assets/common.js?v=20261209.1"></script>
+<script>
+(function () {
+  const { $, $$, api } = window.UI;
+  const params = new URLSearchParams(location.search);
+  const mac = params.get("mac");
+  const portalHome = (mac ? "/?mac=" + encodeURIComponent(mac) : "/") + location.hash;
+  let mode = params.get("mode") === "register" ? "register" : "login";
+  let capability = null;
+  let checking = false;
+  let slowCheck = false;
+  let writeVersion = 0;
+  let navigating = false;
+  let sending = false;
+  let submitting = false;
+  const cooldowns = new Map();
+  const key = () => JSON.stringify([mode, $("#email").value.trim().toLowerCase()]);
+
+  function message(text, ok = false) {
+    $("#msg").dataset.ok = String(ok);
+    $("#msg").textContent = text;
+  }
+
+  const unconfirmed = {
+    login: "Sign-in wasn’t confirmed. Try signing in again.",
+    register: "Account creation wasn’t confirmed. Try signing in before registering again.",
+    reset: "The reset wasn’t confirmed. Try signing in with your new password first.",
+    "send-code": "Delivery wasn’t confirmed. Check your inbox and spam folder before requesting another code.",
+  };
+
+  // Time out once. The user decides whether to repeat any write.
+  async function request(action, body, onSlow) {
+    const controller = new AbortController();
+    const delay = action === "me" ? 8000 : action === "send-code" ? 25000 : 15000;
+    const slow = setTimeout(onSlow, 1800);
+    let expiry;
+    try {
+      const deadline = new Promise((_, reject) => {
+        expiry = setTimeout(() => {
+          controller.abort();
+          reject(new Error("Timeout"));
+        }, delay);
+      });
+      const options = body ? {method: "POST", body} : {};
+      const result = await Promise.race([
+        api("/api/v1/auth/" + action, {...options, signal: controller.signal}), deadline,
+      ]);
+      if (body ? result.ok !== true : typeof result.authed !== "boolean") throw new Error("Invalid response");
+      return result;
+    } catch (err) {
+      if (err.status || !body) throw err;
+      throw new Error((controller.signal.aborted ? "The request timed out. " : "") + unconfirmed[action]);
+    } finally {
+      clearTimeout(expiry);
+      clearTimeout(slow);
+    }
+  }
+
+  function goHome() {
+    navigating = true;
+    applyMode();
+    location.href = portalHome;
+  }
+
+  async function checkSession() {
+    if (checking || submitting || navigating) return;
+    const before = writeVersion;
+    checking = true;
+    capability = null;
+    slowCheck = false;
+    applyMode();
+    try {
+      const data = await request("me", null, () => { slowCheck = true; applyMode(); });
+      // Never let a session check started before a submit redirect the new attempt.
+      if (data.authed && before === writeVersion && !submitting && !navigating) return goHome();
+      capability = data;
+    } catch (_) {
+      capability = null;
+    } finally {
+      checking = false;
+      applyMode();
+    }
+  }
+
+  function paintSend() {
+    const left = Math.ceil(((cooldowns.get(key()) || 0) - Date.now()) / 1000);
+    $("#sendCode").disabled = navigating || submitting || sending || left > 0 || !capability?.mail;
+    $("#sendCode").textContent = left > 0 ? left + " s" :
+      sending ? "Sending…" : cooldowns.has(key()) ? "Resend code" : "Send code";
+  }
+
+  function applyMode() {
+    const reg = mode === "register";
+    const reset = mode === "reset";
+    const mailReady = !!capability?.mail;
+    $$(".reg").forEach((el) => { el.hidden = !reg; });
+    $(".code").hidden = !(mailReady && (reg || reset));
+    $("#code").required = !$(".code").hidden;
+    $$("#tabs button").forEach((x) => {
+      x.classList.toggle("on", x.dataset.t === mode);
+      x.setAttribute("aria-pressed", String(x.dataset.t === mode));
+    });
+    $("#tabs").hidden = reset;
+    $("#footLogin").hidden = mode !== "login" || !capability;
+    $("#footReset").hidden = !reset;
+    $("#toReset").hidden = !mailReady;
+    $("#resetContact").hidden = mailReady;
+    $("#password").autocomplete = reg || reset ? "new-password" : "current-password";
+    $("#password").minLength = reg || reset ? 8 : 0;
+    $("#password").placeholder = reg || reset ? "At least 8 characters" : "";
+    $("#authIntro").textContent = reg ? "Create an account to pair your display." :
+      reset ? "Verify your email to set a new password." :
+      location.hash === "#pair" ? "New to AlterMater? Choose Create Account, then enter the code from your display." :
+      "Sign in to manage your display.";
+    $("#submit").textContent = navigating ? "Opening your account…" : submitting ?
+      (reg ? "Creating account…" : reset ? "Resetting password…" : "Signing in…") :
+      (reg ? "Create Account" : reset ? "Reset Password" : "Sign In");
+    const needsVerification = (reg || reset) && !mailReady && !capability?.demo;
+    $("#submit").disabled = navigating || submitting || needsVerification || (sending && (reg || reset));
+    $("#form").setAttribute("aria-busy", String(submitting || navigating || sending));
+    $$("#form input").forEach(el => { el.readOnly = submitting || navigating; });
+    const needsCheck = needsVerification || (!capability && (!checking || slowCheck));
+    $("#mailNote").hidden = submitting || navigating || !needsCheck;
+    $("#mailInfo").textContent = checking
+      ? (reg || reset ? "Checking email verification…" : "Checking your account. You can sign in now.")
+      : (reg || reset ? "Email verification is temporarily unavailable." : "Can’t check password recovery right now. You can still sign in.");
+    $("#retryCheck").hidden = checking;
+    paintSend();
+  }
+
+  function selectMode(next) {
+    if (navigating || submitting || mode === next) return;
+    mode = next;
+    $("#code").value = "";
+    $("#password").value = "";
+    $("#password").type = "password";
+    $("#showPassword").textContent = "Show password";
+    message("");
+    $("#showPassword").setAttribute("aria-pressed", "false");
+    applyMode();
+  }
+  $$("#tabs button").forEach((b) => b.addEventListener("click", () => {
+    selectMode(b.dataset.t);
+  }));
+
+  $("#toReset").addEventListener("click", (e) => { e.preventDefault(); selectMode("reset"); });
+  $("#toLogin").addEventListener("click", (e) => { e.preventDefault(); selectMode("login"); });
+  $("#showPassword").addEventListener("click", () => {
+    const visible = $("#password").type === "password";
+    $("#password").type = visible ? "text" : "password";
+    $("#showPassword").textContent = visible ? "Hide password" : "Show password";
+    $("#showPassword").setAttribute("aria-pressed", String(visible));
+  });
+  $("#email").addEventListener("input", () => { $("#code").value = ""; message(""); paintSend(); });
+  setInterval(paintSend, 1000);
+
+  $("#sendCode").addEventListener("click", async () => {
+    const field = $("#email");
+    if (!field.reportValidity() || sending || $("#sendCode").disabled || mode === "login") return;
+    const email = field.value.trim(), purpose = mode === "register" ? "register" : "reset", recipient = key();
+    sending = true;
+    message("");
+    applyMode();
+    try {
+      const relevant = () => recipient === key() && !submitting && !navigating;
+      await request("send-code", { email, purpose, locale: "en-US" }, () => {
+        if (relevant()) message("Still sending your code. Keep this page open.", "wait");
+      });
+      cooldowns.set(recipient, Date.now() + 60000);
+      if (recipient === key()) message("Check your inbox for the verification code.", true);
+    } catch (err) {
+      if (recipient === key()) message(err.message || "Something went wrong. Please try again.");
+    } finally { sending = false; applyMode(); }
+  });
+
+  $("#form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if ($("#submit").disabled) return;
+    writeVersion++;
+    submitting = true;
+    applyMode();
+    message("");
+    try {
+      const email = $("#email").value.trim();
+      const password = $("#password").value;
+      const body = { email, password };
+      if (mode !== "login") body.code = $("#code").value.trim();
+      if (mode === "register") {
+        body.name = $("#name").value.trim();
+        body.company = $("#company").value.trim();
+      }
+      await request(mode, body, () => message("This is taking longer than usual. Keep this page open.", "wait"));
+      if (mode === "reset") {
+        submitting = false;
+        selectMode("login");
+        message("Your password was reset. Sign in with your new password.", true);
+      } else {
+        message("");
+        goHome();
+      }
+    } catch (err) {
+      message(err.message || "Something went wrong. Please try again.");
+    } finally {
+      submitting = false;
+      applyMode();
+    }
+  });
+
+  $("#retryCheck").addEventListener("click", checkSession);
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) { navigating = false; checkSession(); }
+  });
+  checkSession();
+})();
+</script>
+</body>
+</html>
